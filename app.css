@@ -1,0 +1,41 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--sign-warning);color:var(--ink);font:500 var(--text)/1.32 var(--font);-webkit-tap-highlight-color:transparent}
+a{color:inherit;touch-action:manipulation}
+
+/* A tela inteira é a placa */
+.app{max-width:30rem;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:.9rem}
+.app>:not(.mirror,.press){margin-inline:var(--gutter)}
+.mirror{flex:none;height:11rem;display:flex;justify-content:center}
+.mirror svg{display:block;height:100%;width:auto;overflow:visible}
+h1{font-weight:900;font-size:var(--title);line-height:1;letter-spacing:-.025em;text-wrap:balance}
+ul{list-style:none;flex:1;display:flex;flex-direction:column}
+li{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:3.1rem;max-height:5.6rem;padding-top:.3rem;border-top:var(--stroke) solid var(--ink);font-size:var(--item);font-weight:900;letter-spacing:-.015em;line-height:1.1}
+.direct{display:flex;flex-direction:column;align-items:flex-start}
+.direct a{display:flex;align-items:center;min-height:2.9rem;font-size:var(--link);font-weight:800;text-decoration-thickness:3px;text-underline-offset:5px}
+
+li small{font-size:1.1rem;font-weight:500;letter-spacing:0;line-height:1.2;padding-bottom:.25rem}
+
+/* Botão de borda a borda, fácil de acertar com o carro andando */
+.press{position:sticky;bottom:0;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:var(--press);padding:.6rem 1rem calc(.4rem + env(safe-area-inset-bottom));background:var(--sign-yes);border-top:var(--stroke) solid var(--ink);color:var(--white);font-size:2.3rem;font-weight:900;letter-spacing:-.02em;line-height:1.05;text-decoration:none}
+.press small{font-size:1.15rem;font-weight:500;letter-spacing:0}
+.press:active{background:var(--ink)}
+:focus-visible{outline:var(--stroke) solid var(--ink);outline-offset:3px}
+.press:focus-visible{outline-color:var(--white);outline-offset:-10px}
+
+/* Desenho: traço de caneta */
+.ln{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.thin{stroke-width:2.6}
+.eyes,.brows{transition:transform .2s}
+.mouth{visibility:hidden}
+[data-mood=normal] .m-normal,[data-mood=laugh] .m-laugh,[data-mood=wow] .m-wow,[data-mood=think] .m-flat,[data-mood=quiet] .m-flat{visibility:visible}
+[data-mood=laugh] .brows{transform:translateY(-1px)}
+[data-mood=wow] .brows{transform:translateY(-8px)}
+[data-mood=think] .eyes{transform:translate(5px,-4px)}
+[data-mood=quiet] .eyes{transform:translate(-7px,1px)}
+.lids{animation:blink 5s steps(1) infinite}
+@keyframes blink{0%,100%{visibility:hidden}94%{visibility:visible}97%{visibility:hidden}}
+
+@media (max-height:740px){:root{--title:2.25rem;--text:1.2rem;--link:1.15rem;--item:1.35rem;--press:5.2rem}.mirror{height:10.4rem}.app{gap:.6rem}li{min-height:2.4rem}.direct a{min-height:2.75rem}.press{font-size:2rem}}
+@media (max-height:600px){:root{--title:1.85rem;--text:1.05rem;--item:1.15rem;--press:4.4rem}.mirror{height:8rem}.app{gap:.35rem}li{min-height:2rem}}
+@media (prefers-reduced-motion:reduce){.lids{animation:none;visibility:hidden}}

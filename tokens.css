@@ -1,0 +1,11 @@
+/* Única fonte de cor, letra e medida do site. Nenhum outro arquivo escreve cor direto.
+   Direção: placa de trânsito e adesivo de para-choque, com desenho a traço. */
+@font-face{font-family:Overpass;src:url(fonts/overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --sign-warning:#FFC629; --sign-yes:#00703C;
+  --ink:#16130F; --white:#FFFFFF;
+  --skin:#F1C19B; --skin-shade:#DFA47C; --hair:#94612F; --lips:#B4483F; --glass:#CFE3EC; --lens:#F7E3A6; --shirt:#4A4350; --silver:#B8BDC4;
+  --font:Overpass,"Segoe UI",Roboto,Arial,sans-serif;
+  --text:1.4rem; --title:2.9rem; --link:1.35rem; --item:1.6rem;
+  --gutter:1.25rem; --stroke:4px; --press:6.8rem;
+}
